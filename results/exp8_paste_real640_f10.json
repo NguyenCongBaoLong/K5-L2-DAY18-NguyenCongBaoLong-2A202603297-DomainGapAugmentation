@@ -1,0 +1,95 @@
+{
+  "name": "exp8_paste_real640_f10",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Giữ nguyên cấu hình exp7_adv_paste_real640 nhưng đóng băng lại toàn bộ backbone COCO (freeze=10 thay vì 4) để tránh overfit đặc trưng nền vào 30 ảnh thật gốc và tăng khả năng tổng quát hóa sang tập ảnh mới.",
+    "real": 3,
+    "synth": {
+      "count": 90,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.35,
+      "translate": 0.1,
+      "scale": 0.45,
+      "mosaic": 0.5
+    },
+    "offline": {
+      "copies": 2,
+      "apply_to": "real",
+      "paste_car": 2,
+      "paste_person": 3,
+      "brightness": 0.15,
+      "contrast": 0.15
+    },
+    "iterations": 1000,
+    "imgsz": 640,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 90,
+    "augmented": 60
+  },
+  "device": "0",
+  "train_seconds": 213,
+  "labels": "0796f39b55d5",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 15,
+        "fp": 18,
+        "ap50": 58.2,
+        "recall": 65.2,
+        "precision": 45.5
+      },
+      "car": {
+        "support": 105,
+        "tp": 76,
+        "fp": 13,
+        "ap50": 79.7,
+        "recall": 72.4,
+        "precision": 85.4
+      },
+      "all": {
+        "support": 128,
+        "tp": 91,
+        "fp": 31,
+        "ap50": 69.0,
+        "recall": 71.1,
+        "precision": 74.6
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 9,
+        "ap50": 99.2,
+        "recall": 100.0,
+        "precision": 71.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 9,
+        "ap50": 99.6,
+        "recall": 100.0,
+        "precision": 84.2
+      }
+    }
+  }
+}

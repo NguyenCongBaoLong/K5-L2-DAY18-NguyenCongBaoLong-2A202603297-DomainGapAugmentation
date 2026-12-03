@@ -1,0 +1,81 @@
+{
+  "name": "exp3_mix_curated45",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Giảm lượng ảnh synthetic ban ngày đã lọc từ 90 xuống 45 ảnh để nâng tỷ trọng ảnh thật lên 40%, kiểm tra tác động của tỷ lệ pha trộn giữa hai miền lên AP50 ảnh thật.",
+    "real": 1,
+    "synth": {
+      "count": 45,
+      "night": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {},
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 30,
+    "synth": 45,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 113,
+  "labels": "0796f39b55d5",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 7,
+        "fp": 9,
+        "ap50": 29.8,
+        "recall": 30.4,
+        "precision": 43.8
+      },
+      "car": {
+        "support": 105,
+        "tp": 63,
+        "fp": 13,
+        "ap50": 66.5,
+        "recall": 60.0,
+        "precision": 82.9
+      },
+      "all": {
+        "support": 128,
+        "tp": 70,
+        "fp": 22,
+        "ap50": 48.1,
+        "recall": 54.7,
+        "precision": 76.1
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 6,
+        "ap50": 99.7,
+        "recall": 100.0,
+        "precision": 81.2
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 2,
+        "ap50": 95.5,
+        "recall": 95.5,
+        "precision": 91.3
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 8,
+        "ap50": 97.6,
+        "recall": 97.9,
+        "precision": 85.5
+      }
+    }
+  }
+}

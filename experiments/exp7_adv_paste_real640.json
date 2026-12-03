@@ -1,0 +1,25 @@
+{
+  "note": "Kết hợp cấu hình exp6 với dán vật thể nhỏ (paste_person=3, paste_car=2) trực tiếp lên nền đường thật (apply_to=real, copies=2) để khắc phục thiếu mẫu person thật và lỗi dán đè lên xe buýt mô phỏng.",
+  "real": 3,
+  "synth": {"count": 90, "exclude": "experiments/synth_exclude.txt"},
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.35,
+    "translate": 0.1,
+    "scale": 0.45,
+    "mosaic": 0.5
+  },
+  "offline": {
+    "copies": 2,
+    "apply_to": "real",
+    "paste_car": 2,
+    "paste_person": 3,
+    "brightness": 0.15,
+    "contrast": 0.15
+  },
+  "iterations": 1000,
+  "imgsz": 640,
+  "freeze": 4
+}

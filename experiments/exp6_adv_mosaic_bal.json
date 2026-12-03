@@ -1,0 +1,18 @@
+{
+  "note": "Cân bằng tỷ lệ miền (real=3 tương đương 90 ảnh thật + 90 ảnh synth sạch không có xe buýt từ mọi điều kiện sáng), bật ghép ảnh nâng cao mosaic=0.6, tăng imgsz=640, mở khóa tầng đặc trưng vật nhỏ freeze=4 với 800 bước.",
+  "real": 3,
+  "synth": {"count": 90, "exclude": "experiments/synth_exclude.txt"},
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.35,
+    "translate": 0.1,
+    "scale": 0.45,
+    "mosaic": 0.6
+  },
+  "offline": {},
+  "iterations": 800,
+  "imgsz": 640,
+  "freeze": 4
+}

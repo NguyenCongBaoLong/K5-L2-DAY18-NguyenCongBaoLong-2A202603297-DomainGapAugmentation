@@ -1,0 +1,10 @@
+{
+  "note": "Giảm lượng ảnh synthetic ban ngày đã lọc từ 90 xuống 45 ảnh để nâng tỷ trọng ảnh thật lên 40%, kiểm tra tác động của tỷ lệ pha trộn giữa hai miền lên AP50 ảnh thật.",
+  "real": 1,
+  "synth": {"count": 45, "night": 0, "exclude": "experiments/synth_exclude.txt"},
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

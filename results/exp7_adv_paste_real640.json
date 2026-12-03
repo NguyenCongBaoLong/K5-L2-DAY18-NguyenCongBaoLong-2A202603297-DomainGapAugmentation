@@ -1,0 +1,95 @@
+{
+  "name": "exp7_adv_paste_real640",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Kết hợp cấu hình exp6 với dán vật thể nhỏ (paste_person=3, paste_car=2) trực tiếp lên nền đường thật (apply_to=real, copies=2) để khắc phục thiếu mẫu person thật và lỗi dán đè lên xe buýt mô phỏng.",
+    "real": 3,
+    "synth": {
+      "count": 90,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.35,
+      "translate": 0.1,
+      "scale": 0.45,
+      "mosaic": 0.5
+    },
+    "offline": {
+      "copies": 2,
+      "apply_to": "real",
+      "paste_car": 2,
+      "paste_person": 3,
+      "brightness": 0.15,
+      "contrast": 0.15
+    },
+    "iterations": 1000,
+    "imgsz": 640,
+    "freeze": 4
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 90,
+    "augmented": 60
+  },
+  "device": "0",
+  "train_seconds": 233,
+  "labels": "0796f39b55d5",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 15,
+        "fp": 18,
+        "ap50": 50.5,
+        "recall": 65.2,
+        "precision": 45.5
+      },
+      "car": {
+        "support": 105,
+        "tp": 70,
+        "fp": 16,
+        "ap50": 74.5,
+        "recall": 66.7,
+        "precision": 81.4
+      },
+      "all": {
+        "support": 128,
+        "tp": 85,
+        "fp": 34,
+        "ap50": 62.5,
+        "recall": 66.4,
+        "precision": 71.4
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 3,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 89.7
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 4,
+        "ap50": 99.1,
+        "recall": 100.0,
+        "precision": 84.6
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 7,
+        "ap50": 99.5,
+        "recall": 100.0,
+        "precision": 87.3
+      }
+    }
+  }
+}

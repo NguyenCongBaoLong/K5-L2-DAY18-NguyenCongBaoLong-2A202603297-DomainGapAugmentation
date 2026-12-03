@@ -1,0 +1,10 @@
+{
+  "note": "Trộn 30 ảnh thật với 90 ảnh synthetic ngẫu nhiên chưa lọc để kiểm tra xem bổ sung nhiều mẫu person từ CARLA có giúp tăng AP50 lớp person trên ảnh thật so với real_only hay không.",
+  "real": 1,
+  "synth": {"count": 90},
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

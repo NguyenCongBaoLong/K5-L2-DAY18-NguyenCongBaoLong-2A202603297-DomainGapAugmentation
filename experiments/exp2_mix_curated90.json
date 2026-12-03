@@ -1,0 +1,10 @@
+{
+  "note": "Giữ nguyên tỷ lệ 30 ảnh thật và 90 ảnh synthetic nhưng loại bỏ 251 ảnh có xe buýt chắn ngang hoặc lỗi khung bao và chỉ lấy ảnh ban ngày (night=0) cho sát điều kiện ảnh thật.",
+  "real": 1,
+  "synth": {"count": 90, "night": 0, "exclude": "experiments/synth_exclude.txt"},
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

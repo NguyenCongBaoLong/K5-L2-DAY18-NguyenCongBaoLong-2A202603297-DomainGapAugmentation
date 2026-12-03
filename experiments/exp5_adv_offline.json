@@ -1,0 +1,25 @@
+{
+  "note": "Thử nghiệm augmentation nâng cao offline: dùng FDA chuyển phổ màu từ ảnh train thật sang ảnh synthetic và dán thêm vật thể nhỏ (paste_car, paste_person) dọc đường chân trời để tăng recall vật nhỏ.",
+  "real": 1,
+  "synth": {"count": 90, "exclude": "experiments/synth_glitches.txt"},
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.35,
+    "translate": 0.1,
+    "scale": 0.4
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "fda",
+    "paste_car": 3,
+    "paste_person": 3,
+    "brightness": 0.15,
+    "contrast": 0.15
+  },
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

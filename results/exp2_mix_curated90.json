@@ -1,0 +1,81 @@
+{
+  "name": "exp2_mix_curated90",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Giữ nguyên tỷ lệ 30 ảnh thật và 90 ảnh synthetic nhưng loại bỏ 251 ảnh có xe buýt chắn ngang hoặc lỗi khung bao và chỉ lấy ảnh ban ngày (night=0) cho sát điều kiện ảnh thật.",
+    "real": 1,
+    "synth": {
+      "count": 90,
+      "night": 0,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {},
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 30,
+    "synth": 90,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 109,
+  "labels": "0796f39b55d5",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 5,
+        "fp": 10,
+        "ap50": 22.8,
+        "recall": 21.7,
+        "precision": 33.3
+      },
+      "car": {
+        "support": 105,
+        "tp": 67,
+        "fp": 15,
+        "ap50": 67.8,
+        "recall": 63.8,
+        "precision": 81.7
+      },
+      "all": {
+        "support": 128,
+        "tp": 72,
+        "fp": 25,
+        "ap50": 45.3,
+        "recall": 56.2,
+        "precision": 74.2
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 2,
+        "ap50": 99.1,
+        "recall": 96.2,
+        "precision": 92.6
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 2,
+        "ap50": 95.2,
+        "recall": 95.5,
+        "precision": 91.3
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 4,
+        "ap50": 97.2,
+        "recall": 95.8,
+        "precision": 92.0
+      }
+    }
+  }
+}

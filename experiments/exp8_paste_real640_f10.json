@@ -1,0 +1,25 @@
+{
+  "note": "Giữ nguyên cấu hình exp7_adv_paste_real640 nhưng đóng băng lại toàn bộ backbone COCO (freeze=10 thay vì 4) để tránh overfit đặc trưng nền vào 30 ảnh thật gốc và tăng khả năng tổng quát hóa sang tập ảnh mới.",
+  "real": 3,
+  "synth": {"count": 90, "exclude": "experiments/synth_exclude.txt"},
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.35,
+    "translate": 0.1,
+    "scale": 0.45,
+    "mosaic": 0.5
+  },
+  "offline": {
+    "copies": 2,
+    "apply_to": "real",
+    "paste_car": 2,
+    "paste_person": 3,
+    "brightness": 0.15,
+    "contrast": 0.15
+  },
+  "iterations": 1000,
+  "imgsz": 640,
+  "freeze": 10
+}

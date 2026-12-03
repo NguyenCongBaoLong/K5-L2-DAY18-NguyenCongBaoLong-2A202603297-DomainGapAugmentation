@@ -1,0 +1,86 @@
+{
+  "name": "exp4_simple_aug",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ cấu hình exp1_mix_raw90, bật riêng augmentation đơn giản lúc train (lật ngang, dịch, thu phóng và đổi màu HSV) để kiểm tra khả năng tổng quát hóa sang ánh sáng và kích thước vật thể trên ảnh thật.",
+    "real": 1,
+    "synth": {
+      "count": 90
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.35,
+      "translate": 0.1,
+      "scale": 0.4
+    },
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 30,
+    "synth": 90,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 116,
+  "labels": "0796f39b55d5",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 23,
+        "tp": 11,
+        "fp": 12,
+        "ap50": 39.7,
+        "recall": 47.8,
+        "precision": 47.8
+      },
+      "car": {
+        "support": 105,
+        "tp": 67,
+        "fp": 18,
+        "ap50": 73.3,
+        "recall": 63.8,
+        "precision": 78.8
+      },
+      "all": {
+        "support": 128,
+        "tp": 78,
+        "fp": 30,
+        "ap50": 56.5,
+        "recall": 60.9,
+        "precision": 72.2
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 1,
+        "ap50": 99.7,
+        "recall": 100.0,
+        "precision": 96.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 1,
+        "ap50": 99.8,
+        "recall": 100.0,
+        "precision": 98.0
+      }
+    }
+  }
+}
